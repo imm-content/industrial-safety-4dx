@@ -1,6 +1,6 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>산업안전사고 가상체험 4DX v2.2</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>산업안전사고 가상체험 4DX v2.3</title><style>
 *{box-sizing:border-box}body{margin:0;background:#081522;color:#f1f7fc;font-family:'Malgun Gothic',system-ui,sans-serif}header{padding:12px 2vw;background:#10283c;border-bottom:1px solid #355169}h1{font-size:clamp(20px,2.2vw,28px);margin:0}header small{color:#b5d0e3}.wrap{padding:10px 1.5vw;display:grid;grid-template-columns:225px minmax(0,1fr);gap:10px}.side,.main{background:#11293d;border:1px solid #36546b;border-radius:10px;padding:10px}.side h2{font-size:15px;margin:4px 0 10px}.menu{display:grid;gap:7px}.menu button,.control button,.tools button{border:1px solid #53748b;background:#1a405b;color:white;border-radius:7px;padding:9px;cursor:pointer;font:inherit}.menu button{text-align:left}.menu button.active{background:#167ca9}.tools{display:grid;gap:8px;margin-top:12px}.tools label{font-size:13px;display:grid;gap:3px}.tools input[type=range]{width:100%;accent-color:#35a9eb}.tools select{background:#173e5a;color:#fff;padding:7px;border:1px solid #52738c;border-radius:6px}.stage{width:100%;height:min(78vh,900px);min-height:480px;position:relative;overflow:hidden;background:#030c13;border-radius:8px;isolation:isolate}.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}.stage img{object-fit:fill}.stage canvas{touch-action:none}.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.hud span,.bottom{background:#061b2bdc;border:1px solid #ffffff44;padding:7px 10px;border-radius:7px;font-size:12px}.bottom{position:absolute;bottom:10px;left:12px;max-width:85%;pointer-events:none}.flash,.veil{position:absolute;inset:0;pointer-events:none;opacity:0}.flash{background:#fff3ad}.veil{background:#07111a}.stage.shake{animation:shake .055s alternate infinite}@keyframes shake{from{transform:translate(-5px,3px)}to{transform:translate(5px,-3px)}}.control{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.control button{background:#147bab;font-weight:700}.control button.alt{background:#35526a}.control button.stop{background:#b63e30}.status{padding:11px;background:#092236;color:#ffe2a7;border-radius:7px;min-height:42px;margin-top:9px;font-size:14px;line-height:1.6}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.choices button{padding:11px;border-radius:7px;border:1px solid #487d9c;background:#17425e;color:white;cursor:pointer;text-align:left}.note{color:#b9d0e0;font-size:12px;line-height:1.6}.accident-alert{position:absolute;z-index:9;width:clamp(180px,32%,490px);height:auto;max-height:55%;object-fit:contain!important;left:50%;top:50%;transform:translate(-50%,-50%) scale(.65);opacity:0;visibility:hidden;pointer-events:none;filter:drop-shadow(0 6px 20px #000a);transition:opacity .15s ease,transform .22s cubic-bezier(.2,1.4,.3,1)}.accident-alert.visible{visibility:visible;opacity:1;transform:translate(-50%,-50%) scale(1)}.forklift-tag{position:absolute;z-index:5;display:none;pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);padding:7px 13px;border-radius:7px;background:#ffcf36;color:#192b35;border:2px solid #172e40;font-size:clamp(13px,1.1vw,19px);font-weight:900;box-shadow:0 2px 10px #0008}.stage:fullscreen{height:100vh;width:100vw;border-radius:0}.stage:fullscreen img{object-fit:fill}@media(max-width:850px){.wrap{grid-template-columns:1fr}.stage{height:66vh;min-height:320px}.menu{grid-template-columns:repeat(3,1fr)}.tools{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.menu{grid-template-columns:repeat(2,1fr)}.choices{grid-template-columns:1fr}}
-</style></head><body><header><h1>산업안전사고 가상체험 4DX</h1><small>v2.2 · 현장 배경 + 실제 GLB 3종 · 객체별 위치/크기/회전 · 사고 위험 연출</small></header><div class="wrap"><aside class="side"><h2>① 체험 현장 선택</h2><nav class="menu" id="menu"></nav><div class="tools"><h2>② GLB 개별 조정</h2><label>조정 대상<select id="object"><option value="actor">작업자</option><option value="machine">설비 / 차량</option></select></label><label>좌우 <input id="x" type="range" min="-50" max="50" value="0"> <output id="val_x" style="color:#ffe3a0;font-weight:bold"></output></label><label>상하 <input id="y" type="range" min="-40" max="40" value="0"> <output id="val_y" style="color:#ffe3a0;font-weight:bold"></output></label><label>크기 <input id="size" type="range" min="10" max="300" value="100"> <output id="val_size" style="color:#ffe3a0;font-weight:bold"></output></label><label>회전 <input id="rot" type="range" min="-180" max="180" value="0"> <output id="val_rot" style="color:#ffe3a0;font-weight:bold"></output></label><button id="resetObject">선택 객체 조정 초기화</button><button id="save">배치값 복사</button><label><span>음성 안내 <input type="checkbox" id="voice" checked></span></label><label><span>효과음 <input type="checkbox" id="sound" checked></span></label></div><p class="note">조정은 선택한 GLB에만 적용됩니다. 바퀴·팔·다리의 개별 동작은 모델 구조상 제한됩니다.</p></aside><main class="main"><div class="stage" id="stage"><img id="photo" alt="산업현장 배경"><canvas id="canvas"></canvas><div class="forklift-tag" id="forkliftTag">↙ 후진하는 지게차</div><div class="flash" id="flash"></div><img class="accident-alert" id="accidentAlert" src="assets/effects/safety-accident-alert.png" alt="안전사고 발생" aria-hidden="true"><div class="veil" id="veil"></div><div class="hud"><span id="title">현장 선택</span><span id="loading">준비 중</span></div><div class="bottom" id="step">위험요인을 확인하세요</div></div><div class="control"><button id="start">▶ 사고 시뮬레이션</button><button id="reset" class="alt">↺ 장면 초기화</button><button id="safety" class="alt">✓ 예방조치</button><button id="stop" class="stop">■ 긴급 정지</button><button id="full" class="alt">⛶ 전체화면</button></div><div class="choices" id="choices"></div><div class="status" id="status">현장을 선택하세요.</div><p class="note">※ 사진은 2D 배경입니다. 추락·끼임·충돌은 GLB와 화면 효과를 조합한 시뮬레이션이며 실제 물리 충돌·사람의 관절 애니메이션이 아닙니다. 사고 예방 교육을 위한 연출입니다.</p></main></div>
+</style></head><body><header><h1>산업안전사고 가상체험 4DX</h1><small>v2.3 · 현장 배경 + 실제 GLB 3종 · 객체별 위치/크기/회전 · 사고 위험 연출</small></header><div class="wrap"><aside class="side"><h2>① 체험 현장 선택</h2><nav class="menu" id="menu"></nav><div class="tools"><h2>② GLB 개별 조정</h2><label>조정 대상<select id="object"><option value="actor">작업자</option><option value="machine">설비 / 차량</option></select></label><label>좌우 <input id="x" type="range" min="-50" max="50" value="0"> <output id="val_x" style="color:#ffe3a0;font-weight:bold"></output></label><label>상하 <input id="y" type="range" min="-40" max="40" value="0"> <output id="val_y" style="color:#ffe3a0;font-weight:bold"></output></label><label>크기 <input id="size" type="range" min="10" max="300" value="100"> <output id="val_size" style="color:#ffe3a0;font-weight:bold"></output></label><label>회전 <input id="rot" type="range" min="-180" max="180" value="0"> <output id="val_rot" style="color:#ffe3a0;font-weight:bold"></output></label><button id="resetObject">선택 객체 조정 초기화</button><button id="save">배치값 복사</button><label><span>음성 안내 <input type="checkbox" id="voice" checked></span></label><label><span>효과음 <input type="checkbox" id="sound" checked></span></label></div><p class="note">조정은 선택한 GLB에만 적용됩니다. 바퀴·팔·다리의 개별 동작은 모델 구조상 제한됩니다.</p></aside><main class="main"><div class="stage" id="stage"><img id="photo" alt="산업현장 배경"><canvas id="canvas"></canvas><div class="forklift-tag" id="forkliftTag">↙ 후진하는 지게차</div><div class="flash" id="flash"></div><img class="accident-alert" id="accidentAlert" src="assets/effects/safety-accident-alert.png" alt="안전사고 발생" aria-hidden="true"><div class="veil" id="veil"></div><div class="hud"><span id="title">현장 선택</span><span id="loading">준비 중</span></div><div class="bottom" id="step">위험요인을 확인하세요</div></div><div class="control"><button id="start">▶ 사고 시뮬레이션</button><button id="reset" class="alt">↺ 장면 초기화</button><button id="safety" class="alt">✓ 예방조치</button><button id="stop" class="stop">■ 긴급 정지</button><button id="full" class="alt">⛶ 전체화면</button></div><div class="choices" id="choices"></div><div class="status" id="status">현장을 선택하세요.</div><p class="note">※ 사진은 2D 배경입니다. 추락·끼임·충돌은 GLB와 화면 효과를 조합한 시뮬레이션이며 실제 물리 충돌·사람의 관절 애니메이션이 아닙니다. 사고 예방 교육을 위한 연출입니다.</p></main></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><script type="module">
 import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const $=id=>document.getElementById(id),loader=new GLTFLoader(),asset='assets/',bg=asset+'backgrounds/';
@@ -116,6 +116,15 @@ function forkliftPose(t){
  const scale=startScale+(endScale-startScale)*ease;
  place(g,[x,y,scale,b[3]+v[3]]);
  g.position.z=-1;
+ // 화면상 지게차 왼쪽 끝이 작업자 오른쪽 끝을 침범하지 않도록 제한.
+ // 정지선과 크기 변화는 유지하고, 필요한 경우 차량을 오른쪽으로 보정한다.
+ const ar=objs.actor&&projectedRect(objs.actor),fr=projectedRect(g);
+ if(ar&&fr){
+   const overlapY=fr.bottom<=ar.top&&fr.top>=ar.bottom;
+   if(overlapY&&(fr.left<ar.right||progress>=1)){
+     g.position.x+=(ar.right-fr.left)*(cam.right-cam.left)/2;
+   }
+ }
 }
 function projectedRect(obj){
  obj.updateWorldMatrix(true,true);
@@ -141,15 +150,22 @@ function collapseWorker(t,direction=1){
  if(!collapseFoot)prepareCollapse();
  if(!collapseFoot)return;
  const p=Math.max(0,Math.min(1,t)),ease=p*p*(3-2*p);
- // GLB의 중심에서 회전시키되, 매 프레임 발의 바닥 접점을 재정렬한다.
- place(a,[collapseStart.x,collapseStart.y,collapseStart.scale,collapseStart.yaw]);
- a.rotation.z=direction*ease*Math.PI*.47;
- const r=projectedRect(a);if(!r)return;
- const currentFootX=(r.left+r.right+2)*25;
- const currentFootY=(1-r.bottom)*50;
- const w=cam.right-cam.left,h=cam.top-cam.bottom;
- a.position.x+=(collapseFoot.x-currentFootX)*w/100;
- a.position.y-=(collapseFoot.y-currentFootY)*h/100;
+  // 카메라 화면의 Z축을 기준으로 회전: yaw와 독립적으로 좌우 방향을 보장한다.
+  place(a,[collapseStart.x,collapseStart.y,collapseStart.scale,collapseStart.yaw]);
+  const w=cam.right-cam.left,h=cam.top-cam.bottom;
+  const pivot=new THREE.Vector3((collapseFoot.x/100-.5)*w,(.5-collapseFoot.y/100)*h,a.position.z);
+  const axis=new THREE.Vector3(0,0,1);
+  const angle=direction*ease*Math.PI*.47;
+  a.position.sub(pivot).applyAxisAngle(axis,angle).add(pivot);
+  a.rotateOnWorldAxis(axis,angle);
+  // 감전: 설비 반대쪽(화면 오른쪽 위)으로 몸 전체가 넘어지도록 이동.
+  if(defs[index].type==='electric'){
+    a.position.x+=w*.035*ease;
+    a.position.y+=h*.065*ease;
+    a.position.z=1;
+  }
+  // 지게차는 작업자 오른쪽에서 정지하므로 작업자는 왼쪽으로 쓰러진다.
+
 }
 function animation(now){
  requestAnimationFrame(animation);
@@ -189,11 +205,11 @@ function animation(now){
  }else if(state==='impact'){
    time+=dt;const t=Math.min(time/1.9,1);
    if(d.type==='fall'&&a)fallIntoHole(t);
-   if(d.type==='forklift'&&a){if(t>.07)collapseWorker((t-.07)/.93,-1);}
+   if(d.type==='forklift'&&a){if(t>.07)collapseWorker((t-.07)/.93,1);}
    if(d.type==='electric'){
      $('flash').style.opacity=(1-t)*.85;
-     if(a){if(t<.22){a.rotation.z=Math.sin(t*75)*.075;}
-           else{if(!collapseFoot){a.rotation.z=0;prepareCollapse();}
+     if(a){if(t<.22){a.rotation.set(0,THREE.MathUtils.degToRad(baseline.actor[3]+116+(offsets.actor||[0,0,1,0])[3]),0);a.rotateOnWorldAxis(new THREE.Vector3(0,0,1),Math.sin(t*75)*.075);}
+           else{if(!collapseFoot){a.rotation.set(0,THREE.MathUtils.degToRad(baseline.actor[3]+116+(offsets.actor||[0,0,1,0])[3]),0);prepareCollapse();}
                 collapseWorker((t-.22)/.78,-1);}}
    }
    if(time>1.9){state='alert';time=0;stage.classList.remove('shake');$('flash').style.opacity=0;showAccidentAlert();step('안전사고 발생 — 사고 원인과 예방조치를 확인하세요');}
@@ -211,7 +227,7 @@ function animation(now){
  }else tag.style.display='none';
  renderer.render(scene,cam);
 }
-function resize(){const r=stage.getBoundingClientRect(),aspect=r.width/r.height;renderer.setSize(r.width,r.height,false);cam.top=4.5;cam.bottom=-4.5;cam.left=-4.5*aspect;cam.right=4.5*aspect;cam.updateProjectionMatrix();apply();if(index===0&&state==='idle'){fallFootStart=null;fallCenterAtHole=null;}}
+function resize(){const r=stage.getBoundingClientRect(),aspect=r.width/r.height;renderer.setSize(r.width,r.height,false);cam.top=4.5;cam.bottom=-4.5;cam.left=-4.5*aspect;cam.right=4.5*aspect;cam.updateProjectionMatrix();if(state==='idle')apply();if(index===0&&state==='idle'){fallFootStart=null;fallCenterAtHole=null;}}
 for(let i=0;i<defs.length;i++){const b=document.createElement('button');b.textContent=defs[i].title;b.onclick=()=>select(i);$('menu').append(b)}
 $('object').onchange=syncSliders;for(const id of ['x','y','size','rot'])$(id).oninput=()=>{const k=$('object').value;offsets[k]=[Number($('x').value),Number($('y').value),Number($('size').value)/100,Number($('rot').value)];if(state!=='idle'){halt();msg('조정값을 적용했습니다. 사고 재현을 다시 시작하세요.')}apply();showValues()};$('resetObject').onclick=()=>{halt();offsets[$('object').value]=[0,0,1,0];syncSliders();apply()};$('save').onclick=()=>{const text=JSON.stringify({scene:defs[index].type,offsets},null,2);navigator.clipboard?.writeText(text).then(()=>msg('현재 배치값을 복사했습니다.')).catch(()=>msg(text))};$('start').onclick=start;$('reset').onclick=()=>select(index);$('safety').onclick=()=>{halt();msg('예방조치: '+defs[index].rule);speak(defs[index].rule)};$('stop').onclick=()=>{halt();msg('긴급 정지되었습니다.');tone(180,.6,.32)};$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?.();$('accidentAlert').onerror=()=>{console.warn('사고 경고 이미지 누락: assets/effects/safety-accident-alert.png');};$('photo').onerror=()=>{$('loading').textContent='배경 이미지 누락';msg('파일 확인: '+bg+defs[index].file)};window.addEventListener('resize',resize);document.addEventListener('fullscreenchange',resize);resize();requestAnimationFrame(animation);select(0);
 </script></body></html>
